@@ -1,0 +1,62 @@
+DATASETS:
+  STEP:
+  WAVE_LENS: 28
+  MASK_TYPE: "mask_3d_shift"
+
+  TRAIN:
+    CROP_SIZE: [64, 64]
+    WITH_NOISE: False
+    PATHS:
+      - "../datasets/cave/train/input/"
+    GT_PATHS:
+      - "../datasets/cave/train/gt/"
+    MASK_PATH: ""#"../datasets/CSI/TSA_simu_data/mask_3d_shift.mat"
+    RANDOM_MASK: False
+  VAL:
+    PATHS:
+      - "../datasets/cave/eval/input/"
+    GT_PATHS:
+      - "../datasets/cave/eval/gt/"
+    MASK_PATH: ""#"../datasets/CSI/TSA_simu_data/mask_3d_shift.mat"
+  TEST:
+    PATHS:
+       - "../datasets/cave/test/input/"
+    GT_PATHS:
+       - "../datasets/cave/test/gt/"
+    MASK_PATH: ""#"../datasets/CSI/TSA_simu_data/mask_3d_shift.mat"
+
+DATALOADER:
+  BATCH_SIZE: 4
+  NUM_WORKERS: 0
+
+MODEL:
+  DENOISER:
+    TYPE: "MiJUN"
+    MiJUN:
+      IN_DIM: 3
+      DIM: 28 #后续指标低的话可提升至32 48 64
+      OUT_DIM: 28
+      WINDOW_SIZE: [8,8]
+      WINDOW_NUM: [8,8]
+      LOCAL: True
+      #######################################
+      NON_LOCAL: False #True跑通以后再设置为
+      #####################################
+      WITH_DL: False
+      WITH_MU: False
+      WITH_NOISE_LEVEL: False #True
+      NUM_BLOCKS: [2,2, 2, 2, 2]
+      LAYERNORM_TYPE: "WithBias"
+      FFN_NAME: "Gated_Dconv_FeedForward"
+      STAGE: 1
+      SHARE_PARAMS: True
+
+
+OPTIMIZER:
+  LR: 2e-5
+
+
+DEBUG: False
+OUTPUT_DIR: "./exp/cave/"
+RESUME_CKPT_PATH: ""
+PRETRAINED_CKPT_PATH: ""
